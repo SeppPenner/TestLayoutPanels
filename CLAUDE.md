@@ -87,6 +87,12 @@ Do not silently "clean up" these, they are existing behaviour:
   (`Form`, `Application`, `STAThread`) comes from the implicit usings that `ImplicitUsings` and
   `UseWindowsForms` add. The empty block is not dead code, it is the designated place for the first
   real using.
+- **Two buttons are assigned to the same cell.** In `Main.Designer.cs`, `button5` and `button3` are
+  both added at column 0, row 1 of `tableLayoutPanel2`, and `tableLayoutPanel2` declares
+  `RowCount = 2` but adds three `RowStyles`. The form still looks right because a
+  `TableLayoutPanel` moves the second control of an occupied cell on to the next free one, which is
+  how `button5` ends up at column 1, row 1. Both are designer leftovers and both are part of what
+  the sample shows, so leave them.
 - **`Program.cs` initializes Windows Forms the old way.** `Application.EnableVisualStyles()` plus
   `Application.SetCompatibleTextRenderingDefault(false)` instead of the generated
   `ApplicationConfiguration.Initialize()`. As a result `Application.SetHighDpiMode` is never called
