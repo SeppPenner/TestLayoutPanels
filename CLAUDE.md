@@ -37,7 +37,7 @@ folder, no screenshots, no `Updating.md` and no `HowToUse.md`.
 dotnet build src/TestLayoutPanels.sln
 ```
 
-- Single target framework `net10.0-windows`, `WinExe`, `UseWindowsForms`, `RuntimeIdentifiers`
+- Single target framework `net11.0-windows`, `WinExe`, `UseWindowsForms`, `RuntimeIdentifiers`
   `win-x64`. No multi-targeting. This is a Windows only application.
 - All build properties live directly in `src/TestLayoutPanels/TestLayoutPanels.csproj`. There is
   **no** `Directory.Build.props` in this repository.
